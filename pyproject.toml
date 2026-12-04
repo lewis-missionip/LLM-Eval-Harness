@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "Evaluate LLM application variants against a fixed set of cases."
+readme = "README.md"
+# The loaders use union type annotations introduced in Python 3.10.
+requires-python = ">=3.10"
+# Match the companion agent's client versions so both projects can share
+# one environment. Install the companion agent separately for its target.
+dependencies = [
+    "openai>=2,<3",
+    "requests>=2.32,<3",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+# Installs the offline test runner via pip install -e ".[dev]".
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+# Discover evals even before it has an __init__.py. Keep repository data,
+# scripts, and the local virtual environment out of package discovery.
+include = ["evals", "evals.*"]
+namespaces = true
+
+[tool.semantic_release]
+# Keep the package version in sync with release tags derived from
+# Conventional Commits, such as feat: for features and fix: for fixes.
+version_toml = ["pyproject.toml:project.version"]
+commit_parser = "conventional"
+tag_format = "v{version}"
+# Keep pre-1.0 versioning available while the harness is under development.
+allow_zero_version = true
+
+[tool.semantic_release.branches.main]
+# Publish stable tags from main only. Feature branches can be tested separately.
+match = "^main$"
+prerelease = false

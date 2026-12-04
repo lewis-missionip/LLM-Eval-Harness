@@ -1,0 +1,20 @@
+{
+  "grader_model": "gpt-6.2-sol",
+  "variants": [
+    {
+      "name": "agent-with-tools",
+      "target": "govuk_agent",
+      "model": "gpt-6.2-sol",
+      "max_tool_calls": 8,
+      "price_per_1m_input": null,
+      "price_per_1m_output": null
+    },
+    {
+      "name": "baseline-no-tools",
+      "target": "plain",
+      "model": "gpt-6.2-sol",
+      "price_per_1m_input": null,
+      "price_per_1m_output": null
+    }
+  ]
+}

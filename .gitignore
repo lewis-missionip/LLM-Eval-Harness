@@ -1,0 +1,14 @@
+# Local API credentials. Keep the example template available to contributors.
+/.env
+
+# Evaluation outputs include model answers and the agent audit log.
+/results/
+
+# Local Python environment and generated build or test artifacts.
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.pytest_cache/
+/build/
+/dist/
